@@ -2,14 +2,16 @@
 from PersonalAssistant import PersonalAssistant
 import json
 
-# open todo.json & birthdays.json
+# open json files
 with open("todo.json", "r") as todos:
     todo_list = json.load(todos)
 with open("birthdays.json","r") as birthdays:
     birthday_list = json.load(birthdays)
+with open("contacts.json", "r") as contacts:
+    contact_list = json.load(contacts)
 
 # pass data to PersonalAssistant class
-assistant = PersonalAssistant(todo_list, birthday_list)
+assistant = PersonalAssistant(todo_list, birthday_list, contact_list)
 
 done = False
 while not done:
@@ -25,6 +27,10 @@ How can I help you?
     4: Get birthday
     5. Add birthday
     6: Remove birthday
+    **** Contacts ****
+    7: Get a Single Contact
+    8: Add a Contact
+    9: Delete a Contact
 
     Select a number or type 'Exit' or 'q' to quit: 
     
@@ -48,8 +54,6 @@ How can I help you?
 
     # Get birthday
     elif user_command == "4":
-        for birthday in birthday_list:
-            print(assistant.get_birthday(birthday))
         name = input("Name of the person: ")
         print(assistant.get_birthday(name))
 
@@ -61,12 +65,28 @@ How can I help you?
 
     # Remove birthday
     elif user_command == "6":
-        for birthday in birthday_list:
-            print(assistant.get_birthday(birthday))       
         name = input("Whose birthday shall I remove? : ")
         print(assistant.remove_birthday(name))
         for birthday in birthday_list:
-            print(assistant.get_birthday(birthday))       
+            print(assistant.get_birthday(birthday))      
+
+    # Get a single contact
+    elif user_command == "7":
+        name = input("Name of the person: ")
+        print(assistant.get_contact(name))
+        
+    # Add a contact
+    elif user_command == "8":
+        print("Adding a contact.")
+        name = input("Name of the contact: ")
+        position = input("Contact's job title: ")
+        print(assistant.add_contact(name, position))
+
+    # Delete a contact
+    elif user_command == "9":
+        print("Deleting a contact.")
+        name = input("Name of the contact to delete: ")
+        print(assistant.remove_contact(name))
 
     elif user_command.lower() == "exit" or user_command.lower() == "q":
         done = True
@@ -74,7 +94,10 @@ How can I help you?
     else:
         print("\nNot a valid command.")
 
-# ADD CODE: write data to JSON file
-with open("todo.json", "w") as write_todos, open("birthdays.json", "w") as write_birthdays:
+# Write data to JSON files
+with open("todo.json", "w") as write_todos:
     json.dump(assistant.get_todos(), write_todos)
+with open("birthdays.json", "w") as write_birthdays: 
     json.dump(assistant.get_birthdays(), write_birthdays)
+with open("contacts.json", "w") as write_contacts:
+    json.dump(assistant.get_contacts(), write_contacts)
